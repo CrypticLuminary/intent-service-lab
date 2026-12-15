@@ -12,6 +12,19 @@ A small educational service that trains a multinomial Naive Bayes classifier on 
 
 The model is tiny, English-only and **not suitable for real users**. Its evaluation examples are hand-written and tiny, with substantial vocabulary overlap with training; they are not representative of real traffic. There is no authentication, monitoring backend, deployment, or production hardening. Unknown words return `unknown`; recognized words can still be misclassified.
 
+## Architecture
+
+```mermaid
+flowchart LR
+    A["Nine training phrases"] --> B["Train word counts at startup"]
+    B --> C["In-memory classifier"]
+    D["POST /predict"] --> E["Validate request"]
+    E --> C
+    C --> F["Intent or unknown"]
+```
+
+The service trains once at startup; it does not load a saved model or retrain when requests arrive. Tokenization recognizes English letters only. Words outside the training vocabulary are ignored; if none remain, the response is `unknown`. For known words, the classifier adds log class priors and Laplace-smoothed word likelihoods. The winning label is returned without a confidence score, so a familiar word in an unrelated sentence can produce a misleading prediction.
+
 ## Run locally
 
 Install Node.js 20 or later, then run `npm test` and `npm start`. In another terminal:
