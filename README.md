@@ -24,7 +24,7 @@ curl -X POST http://localhost:3000/predict -H 'Content-Type: application/json' -
 
 ## Container
 
-With Docker installed, run `docker build -t intent-service .` and `docker run --rm -p 3000:3000 intent-service`. The Dockerfile and workflow are included for reproducibility, but container execution and hosted CI must be verified in the target environment before claiming success.
+With Docker installed, run `docker build -t intent-service .` and `docker run --rm -p 3000:3000 intent-service`. The test, evaluation, container build and HTTP smoke check passed in [GitHub Actions run 2](https://github.com/CrypticLuminary/intent-service-lab/actions/runs/49534913591) for commit `bb40538`. This verifies that CI environment; it is not a production deployment.
 
 ## Evaluate the toy model
 
