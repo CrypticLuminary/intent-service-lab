@@ -41,7 +41,7 @@ With Docker installed, run `docker build -t intent-service .` and `docker run --
 
 ## Evaluate the toy model
 
-Run `npm run evaluate` to classify 12 hand-written phrases that are separate from the nine training phrases. In a local run it classified 9/12 correctly; the other three returned `unknown` because they contained no known words. These examples deliberately overlap in wording with the training set, so this is a smoke check and error illustration, not a reliable measure of general accuracy.
+Run `npm run evaluate` to classify 12 hand-written phrases that are separate from the nine training phrases. In a local run it classified 9/12 correctly; the other three returned `unknown` because they contained no known words. The script also reports per-class precision, recall and F1, plus macro F1. An unknown prediction counts as a false negative for its expected class. These examples deliberately overlap in wording with the training set, so this is a smoke check and error illustration, not a reliable measure of general accuracy.
 
 ## Inspect the service
 
