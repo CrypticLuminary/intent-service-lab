@@ -23,3 +23,25 @@ test('HTTP health, prediction and validation', async t => {
   }
   assert.equal((await fetch(url + '/missing')).status, 404);
 });
+
+test('metrics track successful, unknown and invalid requests without storing input', async t => {
+  const server = createServer();
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  t.after(() => new Promise(resolve => server.close(resolve)));
+  const url = `http://127.0.0.1:${server.address().port}`;
+  for (const text of ['hello', 'zebra']) {
+    const response = await fetch(url + '/predict', { method: 'POST', body: JSON.stringify({ text }) });
+    assert.equal(response.status, 200);
+  }
+  assert.equal((await fetch(url + '/predict', { method: 'POST', body: '{' })).status, 400);
+  const response = await fetch(url + '/metrics');
+  const data = await response.json();
+  assert.equal(data.requests, 4);
+  assert.equal(data.predictions, 2);
+  assert.equal(data.unknown, 1);
+  assert.equal(data.invalid, 1);
+  assert.ok(data.predictionDurationMsTotal >= 0);
+  assert.doesNotMatch(JSON.stringify(data), /hello|zebra/);
+});
+
+

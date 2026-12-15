@@ -6,9 +6,11 @@ A small educational service that trains a multinomial Naive Bayes classifier on 
 
 - Counting words, additive smoothing, class priors and prediction using log probabilities.
 - A small HTTP API with input validation and a health check.
+- A small held-out example set and a reproducible evaluation command.
+- Aggregate per-process request and prediction counters at `/metrics`.
 - A non-root container definition and GitHub Actions workflow for tests and a container smoke check.
 
-The model is tiny, English-only and **not suitable for real users**. There is no held-out evaluation, authentication, monitoring backend, deployment, or production hardening. Unknown words return `unknown`; recognized words can still be misclassified. There are no accuracy claims.
+The model is tiny, English-only and **not suitable for real users**. Its evaluation examples are hand-written and tiny, with substantial vocabulary overlap with training; they are not representative of real traffic. There is no authentication, monitoring backend, deployment, or production hardening. Unknown words return `unknown`; recognized words can still be misclassified.
 
 ## Run locally
 
@@ -16,12 +18,21 @@ Install Node.js 20 or later, then run `npm test` and `npm start`. In another ter
 
 ```sh
 curl http://localhost:3000/health
+curl http://localhost:3000/metrics
 curl -X POST http://localhost:3000/predict -H 'Content-Type: application/json' -d '{"text":"hello"}'
 ```
 
 ## Container
 
 With Docker installed, run `docker build -t intent-service .` and `docker run --rm -p 3000:3000 intent-service`. The Dockerfile and workflow are included for reproducibility, but container execution and hosted CI must be verified in the target environment before claiming success.
+
+## Evaluate the toy model
+
+Run `npm run evaluate` to classify 12 hand-written phrases that are separate from the nine training phrases. In a local run it classified 9/12 correctly; the other three returned `unknown` because they contained no known words. These examples deliberately overlap in wording with the training set, so this is a smoke check and error illustration, not a reliable measure of general accuracy.
+
+## Inspect the service
+
+`GET /metrics` returns JSON with total requests, valid predictions, unknown predictions, invalid requests and total model prediction time in milliseconds. It does not record input text. The counters reset on restart, are local to one process, and are not a monitoring backend; the endpoint has no access control. The timing measures classifier execution only, not HTTP latency.
 
 ## Explain it
 
@@ -32,4 +43,6 @@ With Docker installed, run `docker build -t intent-service .` and `docker run --
 
 ## Next experiments
 
-Use a licensed dataset, split before training, measure macro F1 on untouched examples, add tests for the real data, and compare against a simple baseline. Document the actual results and failure cases.
+Use a licensed dataset, split before training, measure macro F1 on representative untouched examples, add tests for the real data, and compare against a simple baseline. Document the actual results and failure cases.
+
+

@@ -11,6 +11,7 @@ jobs:
         with:
           node-version: '24'
       - run: npm test
+      - run: npm run evaluate
       - run: docker build -t intent-service .
       - run: |
           docker run -d --name intent-service -p 3000:3000 intent-service

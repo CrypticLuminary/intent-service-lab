@@ -1,0 +1,15 @@
+[
+  ["greeting", "hello there friend"],
+  ["greeting", "hey good morning"],
+  ["greeting", "hi friend"],
+  ["greeting", "greetings friend"],
+  ["goodbye", "bye for now"],
+  ["goodbye", "see you soon"],
+  ["goodbye", "good night friend"],
+  ["goodbye", "farewell friend"],
+  ["thanks", "thanks friend"],
+  ["thanks", "thank you so much"],
+  ["thanks", "many thanks friend"],
+  ["thanks", "appreciate it"]
+]
+

@@ -4,6 +4,8 @@
   "private": true,
   "description": "A small, explainable intent classifier served over HTTP",
   "type": "module",
-  "scripts": { "start": "node src/server.js", "test": "node --test" },
+  "scripts": { "start": "node src/server.js", "test": "node --test", "evaluate": "node evaluation/evaluate.js" },
   "engines": { "node": ">=20" }
 }
+
+
