@@ -1,0 +1,20 @@
+name: Test and build
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm test
+      - run: docker build -t intent-service .
+      - run: |
+          docker run -d --name intent-service -p 3000:3000 intent-service
+          for i in {1..10}; do curl -fsS http://localhost:3000/health && break; sleep 1; done
+          curl -fsS -X POST -H 'Content-Type: application/json' -d '{"text":"hello"}' http://localhost:3000/predict
+          docker logs intent-service
+          docker rm -f intent-service
